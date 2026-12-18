@@ -1,8 +1,8 @@
 # Generated. Source: cases/ieee30-full-exact.toml
-# Source commit: ed4e0c95a3d43c4d0fb5bebf87fa7bba927afa61
+# Source commit: c74dab2bbbe56c49ff57f797db2bc02996b58fc0
 # LCM version: 0.1.0
 # Method: effective coordinates, subdivision, constrained hull search, positive-sequence R/L/C ratios at case frequencies, 4096 mapped verification samples
-# Regenerate: `SHHC_HMAX=25 julia -t 4 --project=examples/rhhc-variants examples/rhhc-variants/reduce.jl cases/ieee30-full-exact.toml`
+# Regenerate: `SHHC_HMAX=25 julia -t 4 --project=archive/lcm archive/lcm/reduce.jl cases/ieee30-full-exact.toml`
 
 base = "ieee30-full-exact"
 box_names = ["kR_ACSR", "kL_ACSR", "kC_ACSR", "kR_U33", "kL_U33", "kC_U33"]

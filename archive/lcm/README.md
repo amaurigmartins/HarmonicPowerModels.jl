@@ -186,12 +186,12 @@ both capacities.
 
 | Case | Network source | Model | Box coordinates |
 | --- | --- | --- | --- |
-| `ieee33` | `../shhc/data/33bus_network_shhc.m` | Source branches with R and L factors | `kR_ohl`, `kL_ohl` |
+| `ieee33` | `networks/33bus_network_shhc.m` | Source branches with R and L factors | `kR_ohl`, `kL_ohl` |
 | `ieee33-physical` | As `ieee33` | Six ACSR sizes on an unshielded O13-F pole, fitted routes and LCM charging | Shared physical inputs (11 coordinates) |
-| `industrial` | `../shhc/data/industrial_network_shhc.m` | Source cables with R, L and C factors | `kR_cable`, `kL_cable`, `kC_cable` |
-| `hello-world` | `../rhhc/data/hello_world.m` | U33-630 on branches 2 and 3, Goat on O33-H on branch 4 | `R20_U33`, `eps_U33`, `t_ins_U33`, `rho_EARTH` |
-| `star3` | `../shhc/data/3node_test.m` | Source branches with R and L factors | `kR_ohl`, `kL_ohl` |
-| `star5` | `../shhc/data/5node_test.m` | Source branches with R and L factors | `kR_ohl`, `kL_ohl` |
+| `industrial` | `networks/industrial_network_shhc.m` | Source cables with R, L and C factors | `kR_cable`, `kL_cable`, `kC_cable` |
+| `hello-world` | `networks/hello_world.m` | U33-630 on branches 2 and 3, Goat on O33-H on branch 4 | `R20_U33`, `eps_U33`, `t_ins_U33`, `rho_EARTH` |
+| `star3` | `networks/3node_test.m` | Source branches with R and L factors | `kR_ohl`, `kL_ohl` |
+| `star5` | `networks/5node_test.m` | Source branches with R and L factors | `kR_ohl`, `kL_ohl` |
 | `ieee9` | `networks/ieee9.m` | Converted source lines with R and L factors | `kR_ohl`, `kL_ohl` |
 | `ieee39` | `networks/ieee39.m` | Converted source lines with R and L factors | `kR_ohl`, `kL_ohl` |
 
@@ -288,7 +288,9 @@ julia -t 16 --project=archive/lcm archive/lcm/test/runtests.jl
 
 The exact-table child checks the uncertainty levels from the saved search evidence
 in `data/reduction/ieee30-full-exact/`. The generators rebuild the cases, data and
-reduction reports byte for byte. Fresh containment checks use 256 fixed Sobol
+reduction reports, and the tests compare them with the stored files number by
+number within a relative 1e-12, as the last digit differs between x86-64 and
+Apple Silicon. Fresh containment checks use 256 fixed Sobol
 points per design. The suite also checks the stored subdivision and interior
 results, together with lumping, sharing, nominal identity and factor application.
 

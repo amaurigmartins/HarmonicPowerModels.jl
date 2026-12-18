@@ -66,3 +66,23 @@ end
 table(T, h) = Tuple(Float64.(Tuple(T["harmonics"][h])))
 "the shape of the table `T`"
 shape(T) = (Float64(T["alpha_hat"]), Float64(T["beta_hat"]))
+
+"""
+    same_text(stored, generated; rtol = 1e-12)
+
+Whether the `generated` text matches the `stored` file up to the last digits of
+its numbers. The comparison masks every number and every SHA-256 digest, then
+requires the masked texts to agree and each pair of numbers to lie within `rtol`.
+A digest follows the bytes of the numbers it hashes. The last digit of a
+generated number differs between x86-64 and Apple Silicon.
+"""
+function same_text(stored, generated; rtol = 1e-12)
+    digest = r"\b[0-9a-f]{64}\b"
+    number = r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?"
+    a = replace(stored, digest => "<digest>")
+    b = replace(generated, digest => "<digest>")
+    replace(a, number => "<number>") == replace(b, number => "<number>") || return false
+    x = [parse(Float64, m.match) for m in eachmatch(number, a)]
+    y = [parse(Float64, m.match) for m in eachmatch(number, b)]
+    return all(isapprox.(x, y; rtol))
+end

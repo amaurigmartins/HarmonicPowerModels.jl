@@ -171,8 +171,8 @@ mktempdir() do directory
         fresh = generate_equivalent(inputs, evidence;
             destination = joinpath(directory, "regenerated"))
         for path in keys(fresh.files)
-            @test read(joinpath(STUDIES, path)) ==
-                  read(joinpath(joinpath(directory, "regenerated"), path))
+            @test same_text(read(joinpath(STUDIES, path), String),
+                read(joinpath(directory, "regenerated", path), String))
         end
         equivalent_inputs = reduction_inputs("cases/ieee30-full-exact-equivalent.toml")
         source_case = case_rows(inputs.file)

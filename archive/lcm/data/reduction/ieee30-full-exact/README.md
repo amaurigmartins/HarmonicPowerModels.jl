@@ -15,7 +15,8 @@ correspond to the escape count of 0. The script now writes this table with
 each full derivation.
 
 Default tests read these inputs to the generators. They compare the generated
-cases, data and reduction reports with the stored deliverables byte for byte.
+cases, data and reduction reports with the stored deliverables number by number
+within a relative 1e-12, as the last digit differs between x86-64 and Apple Silicon.
 Separate model evaluations check containment at 256 fixed Sobol points per design.
 The full searches and 4096-point checks remain available through
 `RHHC_REDERIVE=1` or `reduce.jl`. See

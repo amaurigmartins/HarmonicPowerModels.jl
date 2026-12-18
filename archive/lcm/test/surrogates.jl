@@ -11,8 +11,8 @@ mktempdir() do directory
                   stored_factors(inputs, evidence)
         fresh = generate_surrogates(factors; destination = joinpath(directory, "regenerated"))
         for path in keys(fresh.files)
-            @test read(joinpath(STUDIES, path)) ==
-                  read(joinpath(joinpath(directory, "regenerated"), path))
+            @test same_text(read(joinpath(STUDIES, path), String),
+                read(joinpath(directory, "regenerated", path), String))
         end
         source = study("cases/ieee30-full-exact.toml")
         factor = study("cases/ieee30-full-exact-factor.toml")

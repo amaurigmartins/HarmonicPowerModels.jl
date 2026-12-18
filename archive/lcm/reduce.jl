@@ -1738,7 +1738,7 @@ function generated_equivalent(inputs, evidence)
     admitted = [r["coordinate"] for r in decisions if parse(Bool, r["admitted"])]
     source = relpath(inputs.file, STUDIES)
     commit = readchomp(`git -C $STUDIES log -1 --format=%H -- $source`)
-    command = "SHHC_HMAX=25 julia --project=examples/rhhc-variants examples/rhhc-variants/reduce.jl " *
+    command = "SHHC_HMAX=25 julia --project=archive/lcm archive/lcm/reduce.jl " *
               source
     method = "effective coordinates, subdivision, constrained hull search, exact sharing at $(METHOD.sharing_tolerance), $(100METHOD.admission_threshold) percent admission"
     origin = "$source at $commit, LCM make_blueprint and the computed equivalent hulls"
@@ -2149,7 +2149,7 @@ function generate_surrogates(result; destination = STUDIES)
     source = relpath(inputs.file, STUDIES)
     commit = readchomp(`git -C $STUDIES log -1 --format=%H -- $source`)
     lcm_version = pkgversion(LineCableModels)
-    command = "SHHC_HMAX=25 julia -t 4 --project=examples/rhhc-variants examples/rhhc-variants/reduce.jl $source"
+    command = "SHHC_HMAX=25 julia -t 4 --project=archive/lcm archive/lcm/reduce.jl $source"
     method = "effective coordinates, subdivision, constrained hull search, positive-sequence R/L/C ratios at case frequencies, $(METHOD.verification_samples) mapped verification samples"
     header = "# Generated. Source: $source\n# Source commit: $commit\n# LCM version: $lcm_version\n# Method: $method\n# Regenerate: `$command`\n\n"
     stem = splitext(basename(inputs.file))[1]

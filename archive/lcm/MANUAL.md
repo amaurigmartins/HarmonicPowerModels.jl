@@ -174,7 +174,7 @@ an example length of 1000 m and keeps its source network rating. The manual test
 # complete-case
 model = "exact"
 bound = "gaussian"
-network = {kind = "matpower", file = "../shhc/data/3node_test.m"}
+network = {kind = "matpower", file = "networks/3node_test.m"}
 box_names = ["eps_U33"]
 harmonics = {value = [5], origin = "examples/shhc/pce_params.jl, Table III"}
 units = {value = [1, 2], origin = "examples/shhc/data/3node_test.m, load IDs"}
@@ -532,12 +532,12 @@ the `length_m` column of a converted network's branch table. Physical lengths us
 
 | Case | Network source | Model | Box coordinates |
 | --- | --- | --- | --- |
-| `ieee33` | `../shhc/data/33bus_network_shhc.m` | Source branches with R and L factors | `kR_ohl`, `kL_ohl` |
+| `ieee33` | `networks/33bus_network_shhc.m` | Source branches with R and L factors | `kR_ohl`, `kL_ohl` |
 | `ieee33-physical` | As `ieee33` | Six ACSR sizes on an unshielded O13-F pole, fitted routes and LCM charging | Shared physical inputs (11 coordinates) |
-| `industrial` | `../shhc/data/industrial_network_shhc.m` | Source cables with R, L and C factors | `kR_cable`, `kL_cable`, `kC_cable` |
-| `hello-world` | `../rhhc/data/hello_world.m` | U33-630 on branches 2 and 3, Goat on O33-H on branch 4 | `R20_U33`, `eps_U33`, `t_ins_U33`, `rho_EARTH` |
-| `star3` | `../shhc/data/3node_test.m` | Source branches with R and L factors | `kR_ohl`, `kL_ohl` |
-| `star5` | `../shhc/data/5node_test.m` | Source branches with R and L factors | `kR_ohl`, `kL_ohl` |
+| `industrial` | `networks/industrial_network_shhc.m` | Source cables with R, L and C factors | `kR_cable`, `kL_cable`, `kC_cable` |
+| `hello-world` | `networks/hello_world.m` | U33-630 on branches 2 and 3, Goat on O33-H on branch 4 | `R20_U33`, `eps_U33`, `t_ins_U33`, `rho_EARTH` |
+| `star3` | `networks/3node_test.m` | Source branches with R and L factors | `kR_ohl`, `kL_ohl` |
+| `star5` | `networks/5node_test.m` | Source branches with R and L factors | `kR_ohl`, `kL_ohl` |
 | `ieee9` | `networks/ieee9.m` | Converted source lines with R and L factors | `kR_ohl`, `kL_ohl` |
 | `ieee39` | `networks/ieee39.m` | Converted source lines with R and L factors | `kR_ohl`, `kL_ohl` |
 

@@ -1,22 +1,22 @@
 # Generated. Source: cases/ieee30-full-exact.toml
-# Source commit: ed4e0c95a3d43c4d0fb5bebf87fa7bba927afa61
+# Source commit: c74dab2bbbe56c49ff57f797db2bc02996b58fc0
 # LCM version: 0.1.0
 # Method: effective coordinates, subdivision, constrained hull search, positive-sequence R/L/C ratios at case frequencies, 4096 mapped verification samples
-# Regenerate: `SHHC_HMAX=25 julia -t 4 --project=examples/rhhc-variants examples/rhhc-variants/reduce.jl cases/ieee30-full-exact.toml`
+# Regenerate: `SHHC_HMAX=25 julia -t 4 --project=archive/lcm archive/lcm/reduce.jl cases/ieee30-full-exact.toml`
 
 frequencies = [50.0, 250.0, 350.0, 550.0, 650.0, 850.0, 950.0, 1150.0, 1250.0]
 lcm_version = "0.1.0"
 method = "effective coordinates, subdivision, constrained hull search, positive-sequence R/L/C ratios at case frequencies, 4096 mapped verification samples"
-regenerate = "SHHC_HMAX=25 julia -t 4 --project=examples/rhhc-variants examples/rhhc-variants/reduce.jl cases/ieee30-full-exact.toml"
+regenerate = "SHHC_HMAX=25 julia -t 4 --project=archive/lcm archive/lcm/reduce.jl cases/ieee30-full-exact.toml"
 source_case = "cases/ieee30-full-exact.toml"
-source_commit = "ed4e0c95a3d43c4d0fb5bebf87fa7bba927afa61"
+source_commit = "c74dab2bbbe56c49ff57f797db2bc02996b58fc0"
 
 [coordinates.kC_ACSR]
 definition = "Positive-sequence C relative to its nominal value at the same frequency"
 family = "ACSR"
 lower = 0.9981387764625804
 nominal = 1.0
-origin = "cases/ieee30-full-exact.toml at ed4e0c95a3d43c4d0fb5bebf87fa7bba927afa61, public LCM callable through the HPM extension, constrained hull search"
+origin = "cases/ieee30-full-exact.toml at c74dab2bbbe56c49ff57f797db2bc02996b58fc0, public LCM callable through the HPM extension, constrained hull search"
 quantity = "C"
 scale = "linear"
 upper = 1.0018618771950403
@@ -351,7 +351,7 @@ definition = "Positive-sequence C relative to its nominal value at the same freq
 family = "U33"
 lower = 0.8324072347466095
 nominal = 1.0
-origin = "cases/ieee30-full-exact.toml at ed4e0c95a3d43c4d0fb5bebf87fa7bba927afa61, public LCM callable through the HPM extension, constrained hull search"
+origin = "cases/ieee30-full-exact.toml at c74dab2bbbe56c49ff57f797db2bc02996b58fc0, public LCM callable through the HPM extension, constrained hull search"
 quantity = "C"
 scale = "linear"
 upper = 1.1052049853966204
@@ -686,7 +686,7 @@ definition = "Positive-sequence L relative to its nominal value at the same freq
 family = "ACSR"
 lower = 0.9962618928782407
 nominal = 1.0
-origin = "cases/ieee30-full-exact.toml at ed4e0c95a3d43c4d0fb5bebf87fa7bba927afa61, public LCM callable through the HPM extension, constrained hull search"
+origin = "cases/ieee30-full-exact.toml at c74dab2bbbe56c49ff57f797db2bc02996b58fc0, public LCM callable through the HPM extension, constrained hull search"
 quantity = "L"
 scale = "linear"
 upper = 1.005315726528468
@@ -1021,7 +1021,7 @@ definition = "Positive-sequence L relative to its nominal value at the same freq
 family = "U33"
 lower = 0.9205434341153378
 nominal = 1.0
-origin = "cases/ieee30-full-exact.toml at ed4e0c95a3d43c4d0fb5bebf87fa7bba927afa61, public LCM callable through the HPM extension, constrained hull search"
+origin = "cases/ieee30-full-exact.toml at c74dab2bbbe56c49ff57f797db2bc02996b58fc0, public LCM callable through the HPM extension, constrained hull search"
 quantity = "L"
 scale = "linear"
 upper = 1.1543234302904137
@@ -1356,7 +1356,7 @@ definition = "Positive-sequence R relative to its nominal value at the same freq
 family = "ACSR"
 lower = 0.8623096825708542
 nominal = 1.0
-origin = "cases/ieee30-full-exact.toml at ed4e0c95a3d43c4d0fb5bebf87fa7bba927afa61, public LCM callable through the HPM extension, constrained hull search"
+origin = "cases/ieee30-full-exact.toml at c74dab2bbbe56c49ff57f797db2bc02996b58fc0, public LCM callable through the HPM extension, constrained hull search"
 quantity = "R"
 scale = "linear"
 upper = 1.2682189163872188
@@ -1691,7 +1691,7 @@ definition = "Positive-sequence R relative to its nominal value at the same freq
 family = "U33"
 lower = 0.9031342364062734
 nominal = 1.0
-origin = "cases/ieee30-full-exact.toml at ed4e0c95a3d43c4d0fb5bebf87fa7bba927afa61, public LCM callable through the HPM extension, constrained hull search"
+origin = "cases/ieee30-full-exact.toml at c74dab2bbbe56c49ff57f797db2bc02996b58fc0, public LCM callable through the HPM extension, constrained hull search"
 quantity = "R"
 scale = "linear"
 upper = 1.2323618743221811

@@ -305,7 +305,9 @@ SHHC_HMAX=13 JULIA_NUM_THREADS=4 julia --project=archive/lcm \
 The study suite launches the exact-table checks in a child process. By default,
 the generators read the saved search evidence in
 [`data/reduction/ieee30-full-exact/`](data/reduction/ieee30-full-exact/README.md)
-and reproduce the cases, data and reduction reports byte for byte. The generators
+and reproduce the cases, data and reduction reports. The tests compare them with
+the stored files number by number within a relative 1e-12, as the last digit
+differs between x86-64 and Apple Silicon. The generators
 read the search results on this path. Fresh containment checks use 256 mapped Sobol
 points per design, with seed 3 and the original zero tolerance. The equivalent
 check uses the saved cell bounds. The factor check uses the saved scalar hulls

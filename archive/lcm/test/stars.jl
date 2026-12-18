@@ -1,6 +1,9 @@
 @testset "IEEE30 ACSR sequence references" begin
     # Frozen table from `scan.jl cases/ieee30-full.toml` with LCM 0.1.0,
-    # December 12, 2026.
+    # December 12, 2026, on x86-64 Linux. Its last digit differs on Apple
+    # Silicon. The test compares the values within a relative 1e-12. The real
+    # part of an overhead line's shunt admittance comes from roundoff alone, and
+    # the test leaves it out.
     s = study("cases/ieee30-full.toml")
     p = nominal_point(s.box)
     checked = Set{String}()
@@ -13,10 +16,10 @@
         b = first(b for (b, row) in s.details if row.circuit == fields[1])
         actual = s.branches[b].zy(p, f)
         values0 = parse.(Float64, fields[4:end])
-        @test isequal(actual.zero.z, complex(values0[1], values0[2]))
-        @test isequal(actual.positive.z, complex(values0[3], values0[4]))
-        @test isequal(actual.zero.y, complex(values0[5], values0[6]))
-        @test isequal(actual.positive.y, complex(values0[7], values0[8]))
+        @test actual.zero.z ≈ complex(values0[1], values0[2]) rtol = 1e-12
+        @test actual.positive.z ≈ complex(values0[3], values0[4]) rtol = 1e-12
+        @test imag(actual.zero.y) ≈ values0[6] rtol = 1e-12
+        @test imag(actual.positive.y) ≈ values0[8] rtol = 1e-12
         push!(checked, fields[1])
     end
     @test length(checked) == 4
