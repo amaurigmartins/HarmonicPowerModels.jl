@@ -10,8 +10,8 @@
 # impedance of the generators (an open zero sequence is xsc0 = Inf), the star  #
 # points of three-winding units, the current ratings of the LCM branches and,  #
 # for the exact model, the nominal 50 Hz positive-sequence π-section of every  #
-# LCM branch at the fundamental (its series conductance aside: a case row has  #
-# none). The scenario's dispatch is kept on the edited network.                #
+# LCM branch at the fundamental. The scenario's dispatch is kept on the edited #
+# network.                                                                     #
 ################################################################################
 # v0.4.0 - ported from the v0.3 network models (ExactPiModel, ScaledBranchModel) #
 #          to UncertainLines, the pce dictionary to AngleUncertainty, moment   #
@@ -343,10 +343,10 @@ function study(file, config; all_coordinates = false)
         circuits = circuit_branches(branches, CoaxialFormulation(transposition = true), box)
         lines = per_length_lines(box, circuits; f1 = config.f1)
         # the fundamental takes the nominal positive-sequence π-section of every
-        # LCM branch, its series conductance aside: a case row has none
+        # LCM branch
         for (b, model) in lines.lines(nominal_point(box))
             row = case["branch"][b]
-            row["r"], row["x"], _, row["b"] = line_parameters(model, row, 1, PositiveSequence())
+            row["r"], row["x"], row["g"], row["b"] = line_parameters(model, row, 1, PositiveSequence())
         end
     elseif config.model == "scaled"
         classes = Dict(b => Symbol(name) for (name, ids) in pairs(config.classes) for b in ids)
