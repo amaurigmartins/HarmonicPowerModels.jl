@@ -79,8 +79,7 @@ end
 The exact π-equivalent of a line of `length` [m] whose series impedance `z`
 [Ω/m] and shunt admittance `y` [S/m] per unit length are given by
 `zy(f, sequence) -> (z, y)` at the frequency `f` [Hz]. The result is in per unit
-on the impedance base `z_base` [Ω]; `f1` is the fundamental frequency [Hz]. The
-LineCableModels extension provides `zy` from a cable or line geometry.
+on the impedance base `z_base` [Ω]; `f1` is the fundamental frequency [Hz].
 """
 struct PerLengthLine{F} <: AbstractLineModel
     zy    ::F
