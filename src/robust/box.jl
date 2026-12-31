@@ -9,6 +9,7 @@
 # v0.4.0 - from v0.3.0 src/robust/network_model.jl and sampling.jl: the box of #
 #          uncertain parameters, the uncertain lines as line models of a       #
 #          parameter point (D4), the data at a point, the background points    #
+# v0.5.0 - register_lines cut, with the LineCableModels extension              #
 ################################################################################
 #                                                                              #
 # The robust hosting capacity holds at every point of a box of uncertain       #
@@ -19,7 +20,7 @@
 ################################################################################
 
 export ParameterBox, latent, nominal_point, nominal_latent, background_points
-export UncertainLines, data_at, register_lines
+export UncertainLines, data_at
 
 ################################################################################
 # The box                                                                      #
@@ -146,41 +147,15 @@ UncertainLines(ParameterBox(:kR => (1.0, 0.9, 1.2), :kC => (1.0, 0.95, 1.05)),
 ```
 
 or a cable of [`PerLengthLine`](@ref) whose per-length data and length follow
-`p`, e.g., from the LineCableModels extension.
+`p`, e.g., from LineCableModels.jl.
 
 The robust method evaluates points in parallel, so `lines` and its models must
-allow calls from several threads at once, as those of the extension do.
+allow calls from several threads at once.
 """
 struct UncertainLines{F}
     box  ::ParameterBox
     lines::F
 end
-
-"""
-    register_lines(dir, case, rows, names; f1 = 50.0, formulation) -> UncertainLines
-
-The [`UncertainLines`](@ref) of the branches `rows` of `case`, computed by
-LineCableModels from the line and cable register in the folder `dir`, over the
-box of the coordinates `names`. Needs `using LineCableModels`, which loads the
-extension.
-
-Each row is a `Dict` with the `branch` id, its route length `length_m` [m], the
-product `line`, a file of `dir/specs`, and its `formation`, a file of
-`dir/formations`. Every branch is a [`PerLengthLine`](@ref) on the impedance
-base of its from bus, at the fundamental frequency `f1` [Hz]. A coordinate is
-named `<input>_<FAMILY>`, e.g., `R20_U33`, an input of the family file
-`dir/families/<FAMILY>.toml`, its nominal value and interval those of the file.
-Branches of the same product in the same formation share one circuit and its
-table of LineCableModels solves. `formulation` defaults to LineCableModels'
-`CoaxialFormulation(transposition = true)`, i.e., ideally transposed circuits.
-
-The register holds screened single-core cables in touching trefoil, of a fixed
-construction (family `TOM`) or of a catalogue (family `U33`), and aluminium
-conductors steel reinforced (family `ACSR`) on a tower under a steel earth
-wire (family `O132`), in a homogeneous earth (family `EARTH`), see
-`examples/rhhc/data/register`.
-"""
-function register_lines end
 
 """
     data_at(data, uncertain, ξ)

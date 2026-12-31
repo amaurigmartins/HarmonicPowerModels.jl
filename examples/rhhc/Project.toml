@@ -6,8 +6,6 @@ LineCableModels = "dffb7669-8cd4-4628-99dd-7694e356ba37"
 Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
 Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 
-[sources]
-HarmonicPowerModels = {path = "../.."}
-
 [compat]
+HarmonicPowerModels = "=0.4.0"
 LineCableModels = "0.1"

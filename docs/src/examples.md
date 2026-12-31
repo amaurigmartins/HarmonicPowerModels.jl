@@ -62,7 +62,7 @@ not part of the package. The fitted angles are in `data/converter_angles.toml`.
 
 | Subsection | Script | Problems | Tables and figures |
 |:-----------|:-------|:---------|:-------------------|
-| Zero-sequence harmonics and transformer earthing | `zero_sequence_and_earthing.jl` | [`solve_rhhc`](@ref) without recombination, five earthing variants, [`register_lines`](@ref) | Fig. 1 |
+| Zero-sequence harmonics and transformer earthing | `zero_sequence_and_earthing.jl` | [`solve_rhhc`](@ref) without recombination, five earthing variants, `register_lines` of v0.4.0 | Fig. 1 |
 | Harmonics with uncertain current angles | `risk_factor.jl` | the Cantelli and Gaussian bounds against the exact quantile | Fig. 2 |
 | | `network_models.jl` | [`solve_rhhc`](@ref) for the network models (i) to (iv), with the computational tractability | Table II, Fig. 3 |
 | | `frequency_scaling.jl` | the physical lines against the scaling of their 50 Hz parameters | Fig. 4 |

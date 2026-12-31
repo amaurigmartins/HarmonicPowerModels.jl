@@ -13,7 +13,7 @@ in Julia and JuMP, on one network posed over its harmonic orders.
 - Stochastic Harmonic Hosting Capacity, uncertain harmonic angles, full model
   (`solve_shhc`) and reduced cone program (`solve_shhc_reduced`, `solve_shhc_calibrated`)
 - Robust Harmonic Hosting Capacity (`solve_rhhc`), uncertain line and cable data,
-  with an extension for LineCableModels.jl
+  also from LineCableModels.jl through its extension for this package
 
 ## Installation
 
